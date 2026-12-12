@@ -10,8 +10,8 @@
 
 temple = Temple.create!(name: "Perumeenpuram Temple", subdomain: "perumeenpuram", status: "trial")
 
-pooja1 = Pooja.create!(name_ml: "ഗണപത്യോമം", name_en: "Ganapathy Homam")
-pooja2 = Pooja.create!(name_ml: "പുഷ്പന്ജലി", name_en: "Pushpanjali")
+pooja1 = Pooja.create!(name_ml: "ഗണപതി ഹോമം", name_en: "Ganapathy Homam")
+pooja2 = Pooja.create!(name_ml: "പുഷ്പാഞ്ജലി", name_en: "Pushpanjali")
 
 ActsAsTenant.with_tenant(temple) do
   temple.users.create!(email_address: "navaneethsdk@gmail.com", password: "welcome123", password_confirmation: "welcome123")

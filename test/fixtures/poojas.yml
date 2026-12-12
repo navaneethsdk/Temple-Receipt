@@ -1,9 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name_ml: ഗണപത്യോമം
+  name_ml: ഗണപതി ഹോമം
   name_en: Ganapathy Homam
 
 two:
-  name_ml: പുഷ്പന്ജലി
+  name_ml: പുഷ്പാഞ്ജലി
   name_en: Pushpanjali

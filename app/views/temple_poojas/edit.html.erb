@@ -1,11 +1,21 @@
-<body>
-  <h1>Editing message</h1>
+<% content_for :title, "Edit price" %>
+<% content_for :body_class, "app" %>
 
-  <turbo-frame id="temple_pooja_<%= @temple_pooja.id %>">
-    <%= @temple_pooja.pooja.name_ml %>
-    <form action="<%= temple_pooja_path(@temple_pooja) %>" method="put">
-      <input name="temple_pooja[price]" type="text" value="<%= @temple_pooja.price %>">
-      <input type="submit">
-    </form>
-  </turbo-frame>
-</body>
+<%= render "topbar" %>
+
+<main class="page shell">
+  <header class="page-header">
+    <%= link_to temple_poojas_path, class: "back-link" do %>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Poojas
+    <% end %>
+    <h1>Edit price</h1>
+    <p>Change what this temple charges for this offering.</p>
+  </header>
+
+  <section class="card">
+    <%= render "form", temple_pooja: @temple_pooja %>
+  </section>
+</main>
