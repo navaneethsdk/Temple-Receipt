@@ -10,7 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_162209) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_072340) do
+  create_table "poojas", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "name_ml", null: false
+    t.string "name_en", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -18,6 +25,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_162209) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "temple_poojas", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "temple_id", null: false
+    t.bigint "pooja_id", null: false
+    t.integer "price"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pooja_id"], name: "index_temple_poojas_on_pooja_id"
+    t.index ["temple_id"], name: "index_temple_poojas_on_temple_id"
   end
 
   create_table "temples", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -40,5 +57,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_162209) do
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "temple_poojas", "poojas"
+  add_foreign_key "temple_poojas", "temples"
   add_foreign_key "users", "temples"
 end
