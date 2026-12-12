@@ -18,6 +18,6 @@ end
 
 module ActionDispatch
   class IntegrationTest
-    setup { host! "#{ActsAsTenant.current_tenant.subdomain}.example.com" }  
+    setup { host! "#{ActsAsTenant.current_tenant.subdomain}.example.com" }
   end
 end
