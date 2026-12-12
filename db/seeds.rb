@@ -9,4 +9,13 @@
 #   end
 
 temple = Temple.create!(name: "Perumeenpuram Temple", subdomain: "perumeenpuram", status: "trial")
-temple.users.create!(email_address: "navaneethsdk@gmail.com", password: "welcome123", password_confirmation: "welcome123")
+
+pooja1 = Pooja.create!(name_ml: "ഗണപത്യോമം", name_en: "Ganapathy Homam")
+pooja2 = Pooja.create!(name_ml: "പുഷ്പന്ജലി", name_en: "Pushpanjali")
+
+ActsAsTenant.with_tenant(temple) do
+  temple.users.create!(email_address: "navaneethsdk@gmail.com", password: "welcome123", password_confirmation: "welcome123")
+
+  temple.temple_poojas.create!(pooja: pooja1, price: 20)
+  temple.temple_poojas.create!(pooja: pooja2, price: 10)
+end

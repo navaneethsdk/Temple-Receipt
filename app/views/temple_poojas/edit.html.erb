@@ -1,0 +1,11 @@
+<body>
+  <h1>Editing message</h1>
+
+  <turbo-frame id="temple_pooja_<%= @temple_pooja.id %>">
+    <%= @temple_pooja.pooja.name_ml %>
+    <form action="<%= temple_pooja_path(@temple_pooja) %>" method="put">
+      <input name="temple_pooja[price]" type="text" value="<%= @temple_pooja.price %>">
+      <input type="submit">
+    </form>
+  </turbo-frame>
+</body>

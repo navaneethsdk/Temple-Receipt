@@ -1,0 +1,9 @@
+<% @temple_poojas.each do |temple_pooja| %>
+  <turbo-frame id="temple_pooja_<%= temple_pooja.id %>">
+    <%= temple_pooja.pooja.name_ml %>
+    <%= temple_pooja.pooja.name_en %>
+    <%= temple_pooja.price %>
+    <%= link_to "Edit", edit_temple_pooja_path(temple_pooja) %>
+  </turbo-frame>
+  <br />
+<% end %>

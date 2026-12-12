@@ -6,5 +6,6 @@ class Temple < ApplicationRecord
   validates :status, presence: true
 
   has_many :users, dependent: :destroy
-  has_many :poojas, through: :temple_poojas, dependent: :destroy
+  has_many :temple_poojas, dependent: :destroy
+  has_many :poojas, through: :temple_poojas
 end
