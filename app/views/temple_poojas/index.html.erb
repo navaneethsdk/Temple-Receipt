@@ -1,0 +1,35 @@
+<% content_for :title, "Poojas" %>
+<% content_for :body_class, "app" %>
+
+<%= render "topbar" %>
+
+<main class="page shell">
+  <% if flash[:notice].present? %>
+    <div class="alert" role="status"><%= flash[:notice] %></div>
+  <% end %>
+  <% if flash[:alert].present? %>
+    <div class="alert alert-destructive" role="alert"><%= flash[:alert] %></div>
+  <% end %>
+
+  <header class="page-header">
+    <h1>Poojas</h1>
+    <p>Prices charged for each offering at this temple.</p>
+  </header>
+
+  <section class="card" aria-label="Temple poojas">
+    <% if @temple_poojas.any? %>
+      <div class="pooja-head">
+        <span>Pooja</span>
+        <span>Price</span>
+        <span class="sr-only">Actions</span>
+      </div>
+      <div class="pooja-list">
+        <% @temple_poojas.each do |temple_pooja| %>
+          <%= render "row", temple_pooja: temple_pooja %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty">No poojas yet.</div>
+    <% end %>
+  </section>
+</main>

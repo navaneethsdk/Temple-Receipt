@@ -1,0 +1,103 @@
+.pooja-head,
+.pooja-row,
+.pooja-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem 9.5rem;
+  column-gap: 1.5rem;
+  align-items: center;
+}
+
+.pooja-head {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.pooja-list > turbo-frame + turbo-frame {
+  border-top: 1px solid var(--border);
+}
+
+.pooja-row {
+  padding: 1rem 1.25rem;
+  background: var(--background);
+}
+
+.pooja-list > .pooja-row:hover {
+  background: hsl(240 4.8% 95.9% / 0.55);
+}
+
+.pooja-list > .pooja-row:has(.pooja-form) {
+  padding: 0;
+  background: var(--muted);
+}
+
+.pooja-list > .pooja-row:has(.pooja-form):hover {
+  background: var(--muted);
+}
+
+turbo-frame.pooja-editor {
+  display: block;
+  width: 100%;
+}
+
+.pooja-row > .pooja-form {
+  grid-column: 1 / -1;
+}
+
+.pooja-form {
+  padding: 1rem 1.25rem;
+}
+
+.pooja-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.name-ml,
+.name-en {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name-ml {
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  line-height: 1.5;
+}
+
+.name-en {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.pooja-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.pooja-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .pooja-head {
+    display: none;
+  }
+
+  .pooja-row,
+  .pooja-form {
+    grid-template-columns: 1fr;
+    row-gap: 0.75rem;
+  }
+
+  .pooja-actions {
+    justify-content: flex-start;
+  }
+}

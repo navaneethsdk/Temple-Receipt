@@ -1,0 +1,10 @@
+<%= turbo_frame_tag temple_pooja, class: "pooja-row" do %>
+  <div class="pooja-name">
+    <span class="name-ml"><%= temple_pooja.pooja.name_ml %></span>
+    <span class="name-en"><%= temple_pooja.pooja.name_en %></span>
+  </div>
+  <div class="pooja-price"><%= number_to_currency(temple_pooja.price, unit: "₹", precision: 0) %></div>
+  <div class="pooja-actions">
+    <%= link_to "Edit", edit_temple_pooja_path(temple_pooja), class: "btn btn-outline" %>
+  </div>
+<% end %>

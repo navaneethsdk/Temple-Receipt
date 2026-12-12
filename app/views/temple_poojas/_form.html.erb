@@ -1,0 +1,33 @@
+<%= turbo_frame_tag temple_pooja, class: "pooja-editor" do %>
+  <%= form_with model: temple_pooja, class: "pooja-form" do |form| %>
+    <% if temple_pooja.errors[:base].any? %>
+      <p class="form-error" role="alert"><%= temple_pooja.errors.full_messages_for(:base).to_sentence %></p>
+    <% end %>
+
+    <div class="pooja-name">
+      <span class="name-ml"><%= temple_pooja.pooja.name_ml %></span>
+      <span class="name-en"><%= temple_pooja.pooja.name_en %></span>
+    </div>
+
+    <div class="field">
+      <div class="input-group<%= " invalid" if temple_pooja.errors[:price].any? %>">
+        <span class="input-prefix" aria-hidden="true">₹</span>
+        <%= form.number_field :price,
+              min: 1,
+              step: 1,
+              required: true,
+              autofocus: true,
+              class: "input",
+              aria: { invalid: temple_pooja.errors[:price].any? } %>
+      </div>
+      <% temple_pooja.errors.full_messages_for(:price).each do |message| %>
+        <p class="field-error"><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="pooja-actions">
+      <%= form.submit "Save", class: "btn btn-primary" %>
+      <%= link_to "Cancel", temple_poojas_path, class: "btn btn-ghost", data: { turbo_frame: ("_top" unless turbo_frame_request?) } %>
+    </div>
+  <% end %>
+<% end %>

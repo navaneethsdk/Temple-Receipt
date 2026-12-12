@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_072340) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_103017) do
   create_table "poojas", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name_ml", null: false
     t.string "name_en", null: false
@@ -33,6 +33,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_072340) do
     t.integer "price"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["pooja_id", "temple_id"], name: "index_temple_poojas_on_pooja_id_and_temple_id", unique: true
     t.index ["pooja_id"], name: "index_temple_poojas_on_pooja_id"
     t.index ["temple_id"], name: "index_temple_poojas_on_temple_id"
   end
