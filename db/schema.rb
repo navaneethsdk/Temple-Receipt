@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_064929) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_162209) do
   create_table "sessions", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -20,13 +20,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_064929) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "temples", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "name"
+    t.string "subdomain", null: false
+    t.string "status", default: "active", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["subdomain"], name: "index_temples_on_subdomain", unique: true
+  end
+
   create_table "users", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "temple_id", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["temple_id"], name: "index_users_on_temple_id"
   end
 
   add_foreign_key "sessions", "users"
+  add_foreign_key "users", "temples"
 end
