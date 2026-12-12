@@ -12,7 +12,7 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
-    setup { ActsAsTenant.current_tenant = Temple.take }
+    setup { ActsAsTenant.current_tenant = temples(:one) }
   end
 end
 

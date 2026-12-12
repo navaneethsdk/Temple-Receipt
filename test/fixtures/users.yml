@@ -9,3 +9,13 @@ two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
   temple: two
+
+three:
+  email_address: three@example.com
+  password_digest: <%= password_digest %>
+  temple: three
+
+four:
+  email_address: four@example.com
+  password_digest: <%= password_digest %>
+  temple: four
