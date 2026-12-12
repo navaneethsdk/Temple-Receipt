@@ -12,7 +12,7 @@ class TemplePoojasController < ApplicationController
     if @temple_pooja.update(temple_pooja_params)
       redirect_to temple_poojas_path, notice: "Pooja updated successfully"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 
