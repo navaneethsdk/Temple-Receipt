@@ -1,11 +1,11 @@
 require "test_helper"
 
 class PoojasControllerTest < ActionDispatch::IntegrationTest
-  setup { 
+  setup {
     @user = User.take
-    @temple_pooja = TemplePooja.take 
+    @temple_pooja = TemplePooja.take
   }
-  
+
   test "should get index" do
     sign_in_as(@user)
     get temple_poojas_url
