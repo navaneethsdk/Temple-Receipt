@@ -10,12 +10,12 @@ two:
   subdomain: templetwo
   status: active
 
-three:
+suspended_one:
   name: Temple Three
   subdomain: templethree
   status: suspended
 
-four:
+expired_one:
   name: Temple Four
   subdomain: templefour
   status: expired

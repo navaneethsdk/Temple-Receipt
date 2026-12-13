@@ -26,7 +26,11 @@ module Authentication
     end
 
     def find_session_by_cookie
-      Session.find_by(id: cookies.signed[:session_id]) if cookies.signed[:session_id]
+      return unless cookies.signed[:session_id]
+
+      session = Session.find_by(id: cookies.signed[:session_id])
+      user = ActsAsTenant.without_tenant { session&.user }
+      session if user&.temple_id == current_tenant&.id
     end
 
     def request_authentication
@@ -48,5 +52,9 @@ module Authentication
     def terminate_session
       Current.session.destroy
       cookies.delete(:session_id)
+    end
+
+    def current_user
+      Current.session&.user
     end
 end

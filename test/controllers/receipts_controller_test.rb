@@ -1,7 +1,7 @@
 require "test_helper"
 
 class ReceiptsControllerTest < ActionDispatch::IntegrationTest
-  setup { @user = User.take }
+  setup { @user = users(:temple_admin_one) }
 
   test "should get index" do
     sign_in_as(@user)
