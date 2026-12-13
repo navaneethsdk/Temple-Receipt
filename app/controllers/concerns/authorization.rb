@@ -10,6 +10,6 @@ module Authorization
   def require_temple_admin
     return if current_user.present? && current_user.can_edit_temple_details?
 
-    redirect_to root_path, alert: "You are not authorized to edit temple details"
+    head :unauthorized
   end
 end

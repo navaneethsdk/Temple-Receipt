@@ -28,7 +28,6 @@ class TemplePoojasControllerTest < ActionDispatch::IntegrationTest
   test "update with invalid credentials" do
     sign_in_as(@counter_staff)
     patch temple_pooja_path(@temple_pooja), params: { temple_pooja: { price: 100 } }
-    assert_redirected_to root_path
-    assert_equal "You are not authorized to edit temple details", flash[:alert]
+    assert_response :unauthorized
   end
 end

@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+aswathi:
+  name_en: Aswathi
+  name_ml: അശ്വതി
+
+bharani:
+  name_en: Bharani
+  name_ml: ഭരണി
+
+karthika:
+  name_en: Karthika
+  name_ml: കാർത്തിക
