@@ -1,7 +1,7 @@
 require "test_helper"
 
 class TemplePoojasControllerTest < ActionDispatch::IntegrationTest
-  setup { 
+  setup {
     @temple_admin = users(:temple_admin_one)
     @counter_staff = users(:counter_staff_one)
     @temple_pooja = temple_poojas(:one)
@@ -17,7 +17,7 @@ class TemplePoojasControllerTest < ActionDispatch::IntegrationTest
     sign_in_as(@temple_admin)
     get edit_temple_pooja_path(@temple_pooja)
     assert_response :success
-  end 
+  end
 
   test "update" do
     sign_in_as(@temple_admin)

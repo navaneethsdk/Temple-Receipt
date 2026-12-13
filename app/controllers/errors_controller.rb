@@ -1,6 +1,6 @@
 class ErrorsController < ApplicationController
   allow_unauthenticated_access
-  
+
   skip_before_action :block_access_to_suspended_and_expired_temples
 
   def not_found
