@@ -2,8 +2,8 @@ require "test_helper"
 
 class PoojasControllerTest < ActionDispatch::IntegrationTest
   setup {
-    @user = User.take
-    @temple_pooja = TemplePooja.take
+    @user = users(:one)
+    @temple_pooja = temple_poojas(:one)
   }
 
   test "should get index" do
