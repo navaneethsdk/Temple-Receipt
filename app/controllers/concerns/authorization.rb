@@ -10,6 +10,6 @@ module Authorization
   def require_temple_admin
     return if current_user.present? && current_user.can_edit_temple_details?
 
-    return head :unauthorized
+    head :unauthorized
   end
 end
