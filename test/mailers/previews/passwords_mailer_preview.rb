@@ -2,6 +2,6 @@
 class PasswordsMailerPreview < ActionMailer::Preview
   # Preview this email at http://localhost:3000/rails/mailers/passwords_mailer/reset
   def reset
-    PasswordsMailer.reset(users(:one))
+    PasswordsMailer.reset(users(:temple_admin_one))
   end
 end

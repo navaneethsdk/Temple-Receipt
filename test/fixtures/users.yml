@@ -1,31 +1,31 @@
 <% password_digest = BCrypt::Password.create("password") %>
 
-one:
+temple_admin_one:
   email_address: one@example.com
   password_digest: <%= password_digest %>
   temple: one
   role: temple_admin
 
-two:
+counter_staff_one:
+  email_address: counter@example.com
+  password_digest: <%= password_digest %>
+  temple: one
+  role: counter_staff
+
+counter_staff_two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
   temple: two
   role: counter_staff
 
-three:
+counter_staff_suspended_one:
   email_address: three@example.com
   password_digest: <%= password_digest %>
-  temple: three
+  temple: suspended_one
   role: counter_staff
 
-four:
+counter_staff_expired_one:
   email_address: four@example.com
   password_digest: <%= password_digest %>
-  temple: four
-  role: counter_staff
-
-counter:
-  email_address: counter@example.com
-  password_digest: <%= password_digest %>
-  temple: one
+  temple: expired_one
   role: counter_staff

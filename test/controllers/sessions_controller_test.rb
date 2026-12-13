@@ -1,7 +1,7 @@
 require "test_helper"
 
 class SessionsControllerTest < ActionDispatch::IntegrationTest
-  setup { @user = users(:one) }
+  setup { @user = users(:temple_admin_one) }
 
   test "new" do
     get new_session_path

@@ -2,8 +2,8 @@ require "test_helper"
 
 class TemplePoojasControllerTest < ActionDispatch::IntegrationTest
   setup { 
-    @temple_admin = users(:one)
-    @counter_staff = users(:counter)
+    @temple_admin = users(:temple_admin_one)
+    @counter_staff = users(:counter_staff_one)
     @temple_pooja = temple_poojas(:one)
   }
 

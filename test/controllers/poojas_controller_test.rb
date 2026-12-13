@@ -2,7 +2,7 @@ require "test_helper"
 
 class PoojasControllerTest < ActionDispatch::IntegrationTest
   setup {
-    @user = users(:one)
+    @user = users(:temple_admin_one)
     @temple_pooja = temple_poojas(:one)
   }
 
