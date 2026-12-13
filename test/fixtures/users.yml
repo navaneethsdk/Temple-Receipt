@@ -4,18 +4,22 @@ one:
   email_address: one@example.com
   password_digest: <%= password_digest %>
   temple: one
+  role: temple_admin
 
 two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
   temple: two
+  role: counter_staff
 
 three:
   email_address: three@example.com
   password_digest: <%= password_digest %>
   temple: three
+  role: counter_staff
 
 four:
   email_address: four@example.com
   password_digest: <%= password_digest %>
   temple: four
+  role: counter_staff

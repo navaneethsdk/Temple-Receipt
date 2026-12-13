@@ -1,6 +1,11 @@
 class User < ApplicationRecord
   acts_as_tenant(:temple)
 
+  enum :role, {
+    counter_staff: "counter_staff",
+    temple_admin: "temple_admin"
+  }
+
   validates :email_address, presence: true, uniqueness: true
   validates :password, presence: true, length: { minimum: 8 }
 
