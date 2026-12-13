@@ -6,7 +6,8 @@ class User < ApplicationRecord
     temple_admin: "temple_admin"
   }
 
-  validates :email_address, presence: true, uniqueness: true
+  validates_uniqueness_to_tenant :email_address
+  validates :email_address, presence: true
   validates :password, presence: true, length: { minimum: 8 }
 
   has_secure_password
