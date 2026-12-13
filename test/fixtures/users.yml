@@ -23,3 +23,9 @@ four:
   password_digest: <%= password_digest %>
   temple: four
   role: counter_staff
+
+counter:
+  email_address: counter@example.com
+  password_digest: <%= password_digest %>
+  temple: one
+  role: counter_staff

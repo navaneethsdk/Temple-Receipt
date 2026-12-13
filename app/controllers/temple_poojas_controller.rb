@@ -1,5 +1,6 @@
 class TemplePoojasController < ApplicationController
   before_action :load_temple_pooja, only: [ :edit, :update ]
+  before_action :require_temple_admin, only: [ :update ]
 
   def index
     @temple_poojas = TemplePooja.includes(:pooja)

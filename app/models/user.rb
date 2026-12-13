@@ -15,4 +15,8 @@ class User < ApplicationRecord
   belongs_to :temple
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  def can_edit_temple_details?
+    role == "temple_admin"
+  end
 end

@@ -24,4 +24,13 @@ class ApplicationControllerTest < ActionDispatch::IntegrationTest
     assert_response :redirect
     assert_redirected_to temple_suspended_path
   end
+
+  test "should require authorization" do
+    user = users(:two)
+    sign_in_as(user)
+
+    get temple_poojas_path
+    assert_response :redirect
+    assert_redirected_to new_session_path
+  end
 end
