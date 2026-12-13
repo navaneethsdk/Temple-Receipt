@@ -14,7 +14,7 @@ pooja1 = Pooja.create!(name_ml: "ഗണപതി ഹോമം", name_en: "Ganapa
 pooja2 = Pooja.create!(name_ml: "പുഷ്പാഞ്ജലി", name_en: "Pushpanjali")
 
 ActsAsTenant.with_tenant(temple) do
-  temple.users.create!(email_address: "navaneethsdk@gmail.com", password: "welcome123", password_confirmation: "welcome123")
+  temple.users.create!(email_address: "admin@example.com", password: "welcome123", password_confirmation: "welcome123")
 
   temple.temple_poojas.create!(pooja: pooja1, price: 20)
   temple.temple_poojas.create!(pooja: pooja2, price: 10)

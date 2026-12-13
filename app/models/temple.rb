@@ -8,4 +8,8 @@ class Temple < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :temple_poojas, dependent: :destroy
   has_many :poojas, through: :temple_poojas
+
+  def access_blocked?
+    suspended? || expired?
+  end
 end

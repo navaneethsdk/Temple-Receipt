@@ -14,6 +14,10 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  get "temple_suspended", to: "errors#temple_suspended", as: :temple_suspended
+  get "not_found", to: "errors#not_found", as: :not_found
+  get "unauthorized", to: "errors#unauthorized", as: :unauthorized
+
   # Defines the root path route ("/")
   root to: redirect("/temple_poojas")
 end
