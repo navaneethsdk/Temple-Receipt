@@ -2,14 +2,14 @@ class TemplePoojasController < ApplicationController
   before_action :load_temple_pooja, only: [ :edit, :update ]
 
   def index
-    @temple_poojas = TemplePooja.all
+    @temple_poojas = TemplePooja.includes(:pooja)
   end
 
   def edit
   end
 
   def update
-    if @temple_pooja.update(temple_pooja_params)
+    if @temple_pooja.update(temple_pooja_params.permit(:price))
       redirect_to temple_poojas_path, notice: "Pooja updated successfully"
     else
       render :edit, status: :unprocessable_entity

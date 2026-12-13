@@ -9,3 +9,13 @@ two:
   name: Temple Two
   subdomain: templetwo
   status: active
+
+three:
+  name: Temple Three
+  subdomain: templethree
+  status: suspended
+
+four:
+  name: Temple Four
+  subdomain: templefour
+  status: expired
