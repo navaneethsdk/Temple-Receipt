@@ -26,7 +26,7 @@
     </div>
 
     <div class="pooja-actions">
-      <%= form.submit "Save", class: "btn btn-primary" %>
+      <%= form.submit "Save", class: "btn btn-primary", disabled: !@current_user.can_edit_temple_details? %>
       <%= link_to "Cancel", temple_poojas_path, class: "btn btn-ghost", data: { turbo_frame: ("_top" unless turbo_frame_request?) } %>
     </div>
   <% end %>

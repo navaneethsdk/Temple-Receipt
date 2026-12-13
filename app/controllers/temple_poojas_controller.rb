@@ -1,6 +1,7 @@
 class TemplePoojasController < ApplicationController
   before_action :load_temple_pooja, only: [ :edit, :update ]
   before_action :require_temple_admin, only: [ :update ]
+  before_action :set_current_user
 
   def index
     @temple_poojas = TemplePooja.includes(:pooja)
@@ -25,5 +26,9 @@ class TemplePoojasController < ApplicationController
 
   def load_temple_pooja
     @temple_pooja = TemplePooja.find(params[:id])
+  end
+
+  def set_current_user
+    @current_user = current_user
   end
 end
