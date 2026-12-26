@@ -10,12 +10,30 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_141710) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_064007) do
   create_table "nakshathras", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name_en"
     t.string "name_ml"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "pooja_settings", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.boolean "name_required"
+    t.boolean "nakshathra_required"
+    t.boolean "allow_multiple_names"
+    t.boolean "allow_quantity"
+    t.boolean "allow_future_booking"
+    t.boolean "active"
+    t.integer "max_names"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "pooja_id", null: false
+    t.bigint "temple_pooja_id"
+    t.virtual "default_for_pooja_id", type: :bigint, as: "if((`temple_pooja_id` is null),`pooja_id`,NULL)", stored: true
+    t.index ["default_for_pooja_id"], name: "index_pooja_settings_on_default_for_pooja_id", unique: true
+    t.index ["pooja_id"], name: "index_pooja_settings_on_pooja_id"
+    t.index ["temple_pooja_id"], name: "index_pooja_settings_on_temple_pooja_id", unique: true
   end
 
   create_table "poojas", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -65,6 +83,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_141710) do
     t.index ["temple_id"], name: "index_users_on_temple_id"
   end
 
+  add_foreign_key "pooja_settings", "poojas"
+  add_foreign_key "pooja_settings", "temple_poojas"
   add_foreign_key "sessions", "users"
   add_foreign_key "temple_poojas", "poojas"
   add_foreign_key "temple_poojas", "temples"

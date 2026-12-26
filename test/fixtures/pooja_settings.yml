@@ -1,0 +1,33 @@
+
+pooja_setting_one:
+  name_required: true
+  nakshathra_required: true
+  allow_multiple_names: true
+  allow_quantity: true
+  allow_future_booking: true
+  active: true
+  max_names: 10
+  pooja: one
+  temple_pooja: null
+
+pooja_setting_two:
+  name_required: true
+  nakshathra_required: true
+  allow_multiple_names: true
+  allow_quantity: true
+  allow_future_booking: true
+  active: true
+  max_names: 10
+  pooja: two
+  temple_pooja: null
+
+temple_pooja_setting_two:
+  name_required: null
+  nakshathra_required: false
+  allow_multiple_names: null
+  allow_quantity: null
+  allow_future_booking: null
+  active: null
+  max_names: null
+  pooja: two
+  temple_pooja: two
