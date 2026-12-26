@@ -8,7 +8,7 @@ class CreatePoojaSettings < ActiveRecord::Migration[8.1]
       t.boolean :allow_future_booking
       t.boolean :active
       t.integer :max_names
-      
+
       t.timestamps
     end
   end
