@@ -45,13 +45,13 @@ end
 
 temple = Temple.create!(name: "Perumeenpuram Temple", subdomain: "perumeenpuram", status: "trial")
 
-pooja1 = Pooja.create!(name_ml: "ഗണപതി ഹോമം", name_en: "Ganapathy Homam")
-pooja2 = Pooja.create!(name_ml: "പുഷ്പാഞ്ജലി", name_en: "Pushpanjali")
+pooja1 = Pooja.create!(name_ml: "ഗണപതി ഹോമം", name_en: "Ganapathy Homam", pooja_setting_attributes: { name_required: true, nakshathra_required: true, allow_multiple_names: true, allow_quantity: true, allow_future_booking: true, active: true, max_names: 10 })
+pooja2 = Pooja.create!(name_ml: "പുഷ്പാഞ്ജലി", name_en: "Pushpanjali", pooja_setting_attributes: { name_required: true, nakshathra_required: true, allow_multiple_names: true, allow_quantity: true, allow_future_booking: true, active: true, max_names: 10 })
 
 ActsAsTenant.with_tenant(temple) do
   temple.users.create!(email_address: "admin@pmp.com", password: "welcome123", password_confirmation: "welcome123", role: "temple_admin")
   temple.users.create!(email_address: "counter_staff@pmp.com", password: "welcome123", password_confirmation: "welcome123", role: "counter_staff")
 
-  temple.temple_poojas.create!(pooja: pooja1, price: 20)
+  temple.temple_poojas.create!(pooja: pooja1, price: 20, pooja_setting_attributes: { allow_quantity: false, pooja: pooja1 })
   temple.temple_poojas.create!(pooja: pooja2, price: 10)
 end

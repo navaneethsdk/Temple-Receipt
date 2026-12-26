@@ -2,7 +2,19 @@ require "test_helper"
 
 class PoojaTest < ActiveSupport::TestCase
   test "should be valid with valid attributes" do
-    pooja = Pooja.new(name_ml: "ഗണപത്യോമം", name_en: "Ganapathy Homam")
+    pooja = Pooja.new(
+      name_ml: "ഗണപത്യോമം",
+      name_en: "Ganapathy Homam",
+      pooja_setting: PoojaSetting.new(
+        name_required: true,
+        nakshathra_required: true,
+        allow_multiple_names: true,
+        allow_quantity: true,
+        allow_future_booking: true,
+        active: true,
+        max_names: 10
+      )
+    )
     assert pooja.valid?
   end
 
