@@ -6,6 +6,10 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
   test "new" do
     get new_session_path
     assert_response :success
+    assert_select "h1", "Sign in"
+    assert_select "label", "Email"
+    assert_select "label", "Password"
+    assert_select "input[type=submit][value='Sign in']"
   end
 
   test "create with valid credentials" do
