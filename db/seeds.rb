@@ -47,6 +47,7 @@ temple = Temple.create!(name: "Perumeenpuram Temple", subdomain: "perumeenpuram"
 
 pooja1 = Pooja.create!(name_ml: "ഗണപതി ഹോമം", name_en: "Ganapathy Homam", pooja_setting_attributes: { name_required: true, nakshathra_required: true, allow_multiple_names: true, allow_quantity: true, allow_future_booking: true, active: true, max_names: 10 })
 pooja2 = Pooja.create!(name_ml: "പുഷ്പാഞ്ജലി", name_en: "Pushpanjali", pooja_setting_attributes: { name_required: true, nakshathra_required: true, allow_multiple_names: true, allow_quantity: true, allow_future_booking: true, active: true, max_names: 10 })
+# Pooja.create!(name_ml: "മൃത്യുഞ്ജയ ഹോമം", name_en: "Mrithyunjaya homam", pooja_setting_attributes: { name_required: true, nakshathra_required: true, allow_multiple_names: true, allow_quantity: true, allow_future_booking: true, active: true, max_names: 10 })
 
 ActsAsTenant.with_tenant(temple) do
   temple.users.create!(email_address: "admin@pmp.com", password: "welcome123", password_confirmation: "welcome123", role: "temple_admin")

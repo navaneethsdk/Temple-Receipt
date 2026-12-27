@@ -4,7 +4,12 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   resources :receipts, only: [ :index ]
-  resources :temple_poojas, only: [ :index, :edit, :update ]
+  resources :temple_poojas, only: [ :index, :new, :create, :edit, :update ] do
+    member do
+      patch :deactivate
+      patch :activate
+    end
+  end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

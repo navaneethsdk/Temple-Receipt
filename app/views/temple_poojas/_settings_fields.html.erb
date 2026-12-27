@@ -1,0 +1,26 @@
+<fieldset class="settings-fields">
+  <legend class="settings-legend">Settings</legend>
+
+  <div class="settings-grid">
+    <% PoojaSetting::BOOLEAN_SETTINGS.each do |attribute| %>
+      <label class="check">
+        <%= form.check_box attribute, class: "check-input" %>
+        <span><%= pooja_setting_label(attribute) %></span>
+      </label>
+    <% end %>
+
+    <div class="field settings-max-names">
+      <%= form.label :max_names, "Max names", class: "label" %>
+      <div class="input-group<%= " invalid" if form.object.errors[:max_names].any? %>">
+        <%= form.number_field :max_names,
+              min: 1,
+              step: 1,
+              class: "input",
+              aria: { invalid: form.object.errors[:max_names].any? } %>
+      </div>
+      <% form.object.errors.full_messages_for(:max_names).each do |message| %>
+        <p class="field-error"><%= message %></p>
+      <% end %>
+    </div>
+  </div>
+</fieldset>

@@ -1,0 +1,45 @@
+<% content_for :title, "Add pooja" %>
+<% content_for :body_class, "app" %>
+
+<%= render "topbar" %>
+
+<main class="page shell">
+  <header class="page-header">
+    <%= link_to temple_poojas_path, class: "back-link" do %>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Poojas
+    <% end %>
+    <h1>Add pooja</h1>
+    <p>Create a new offering or add one that already exists in the catalog.</p>
+  </header>
+
+  <% if @available_poojas.any? && !@pooja.persisted? %>
+    <section class="card catalog-card" aria-label="Catalog poojas">
+      <div class="pooja-head">
+        <span>Catalog</span>
+        <span class="sr-only">Actions</span>
+      </div>
+      <div class="pooja-list">
+        <% @available_poojas.each do |pooja| %>
+          <div class="catalog-row">
+            <div class="pooja-name">
+              <span class="name-ml"><%= pooja.name_ml %></span>
+              <span class="name-en"><%= pooja.name_en %></span>
+            </div>
+            <%= link_to "Add", new_temple_pooja_path(pooja_id: pooja.id), class: "btn btn-outline" %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="card">
+    <% if @pooja.persisted? %>
+      <%= render "attach_form", temple_pooja: @temple_pooja, pooja: @pooja %>
+    <% else %>
+      <%= render "create_form", temple_pooja: @temple_pooja, pooja: @pooja %>
+    <% end %>
+  </section>
+</main>

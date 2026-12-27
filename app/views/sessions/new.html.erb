@@ -1,11 +1,53 @@
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+<% content_for :title, "Sign in" %>
+<% content_for :body_class, "app" %>
 
-<%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
+<%= render "temple_poojas/topbar" %>
 
-<%= link_to "Forgot password?", new_password_path %>
+<main class="auth-page">
+  <section class="card auth-card">
+    <header class="auth-header">
+      <h1>Sign in</h1>
+      <p>Use your temple account to continue.</p>
+    </header>
+
+    <% if flash[:notice].present? %>
+      <div class="alert" role="status"><%= flash[:notice] %></div>
+    <% end %>
+    <% if flash[:alert].present? %>
+      <div class="alert alert-destructive" role="alert"><%= flash[:alert] %></div>
+    <% end %>
+
+    <%= form_with url: session_path, class: "auth-form" do |form| %>
+      <div class="field">
+        <%= form.label :email_address, "Email", class: "label" %>
+        <div class="input-group">
+          <%= form.email_field :email_address,
+                required: true,
+                autofocus: true,
+                autocomplete: "username",
+                placeholder: "Enter your email address",
+                value: params[:email_address],
+                class: "input" %>
+        </div>
+      </div>
+
+      <div class="field">
+        <%= form.label :password, "Password", class: "label" %>
+        <div class="input-group">
+          <%= form.password_field :password,
+                required: true,
+                autocomplete: "current-password",
+                placeholder: "Enter your password",
+                maxlength: 72,
+                class: "input" %>
+        </div>
+      </div>
+
+      <%= form.submit "Sign in", class: "btn btn-primary auth-submit" %>
+    <% end %>
+
+    <p class="auth-footer">
+      <%= link_to "Forgot password?", new_password_path, class: "text-link" %>
+    </p>
+  </section>
+</main>
