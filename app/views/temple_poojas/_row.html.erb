@@ -1,12 +1,22 @@
-<%= turbo_frame_tag temple_pooja, class: "pooja-row" do %>
+<%= turbo_frame_tag temple_pooja, class: "pooja-row#{" is-inactive" unless temple_pooja.active?}" do %>
   <div class="pooja-name">
     <span class="name-ml"><%= temple_pooja.pooja.name_ml %></span>
-    <span class="name-en"><%= temple_pooja.pooja.name_en %></span>
+    <span class="name-en">
+      <%= temple_pooja.pooja.name_en %>
+      <% unless temple_pooja.active? %>
+        <span class="badge">Inactive</span>
+      <% end %>
+    </span>
   </div>
   <div class="pooja-price"><%= number_to_currency(temple_pooja.price, unit: "₹", precision: 0) %></div>
   <% if @current_user.can_edit_temple_details? %>
     <div class="pooja-actions">
       <%= link_to "Edit", edit_temple_pooja_path(temple_pooja), class: "btn btn-outline" %>
+      <% if temple_pooja.active? %>
+        <%= button_to "Deactivate", deactivate_temple_pooja_path(temple_pooja), method: :patch, class: "btn btn-outline", form: { data: { turbo_frame: "_top" } } %>
+      <% else %>
+        <%= button_to "Activate", activate_temple_pooja_path(temple_pooja), method: :patch, class: "btn btn-outline", form: { data: { turbo_frame: "_top" } } %>
+      <% end %>
     </div>
   <% end %>
 <% end %>

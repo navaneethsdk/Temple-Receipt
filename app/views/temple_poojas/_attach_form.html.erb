@@ -1,0 +1,38 @@
+<%= form_with model: temple_pooja, class: "pooja-create-form" do |form| %>
+  <%= form.hidden_field :pooja_id, value: pooja.id %>
+
+  <% if temple_pooja.errors[:base].any? || temple_pooja.errors[:pooja].any? %>
+    <p class="form-error" role="alert"><%= (temple_pooja.errors.full_messages_for(:base) + temple_pooja.errors.full_messages_for(:pooja)).to_sentence %></p>
+  <% end %>
+
+  <div class="pooja-name">
+    <span class="name-ml"><%= pooja.name_ml %></span>
+    <span class="name-en"><%= pooja.name_en %></span>
+  </div>
+
+  <div class="field create-price">
+    <%= form.label :price, "Price", class: "label" %>
+    <div class="input-group<%= " invalid" if temple_pooja.errors[:price].any? %>">
+      <span class="input-prefix" aria-hidden="true">₹</span>
+      <%= form.number_field :price,
+            min: 1,
+            step: 1,
+            required: true,
+            autofocus: true,
+            class: "input",
+            aria: { invalid: temple_pooja.errors[:price].any? } %>
+    </div>
+    <% temple_pooja.errors.full_messages_for(:price).each do |message| %>
+      <p class="field-error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <%= form.fields_for :pooja_setting do |setting_form| %>
+    <%= render "settings_fields", form: setting_form %>
+  <% end %>
+
+  <div class="pooja-actions">
+    <%= form.submit "Add pooja", class: "btn btn-primary" %>
+    <%= link_to "Cancel", new_temple_pooja_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

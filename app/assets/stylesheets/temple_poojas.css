@@ -1,8 +1,8 @@
 .pooja-head,
 .pooja-row,
-.pooja-form {
+.pooja-form-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 7rem 9.5rem;
+  grid-template-columns: minmax(0, 1fr) 7rem minmax(12.5rem, auto);
   column-gap: 1.5rem;
   align-items: center;
 }
@@ -15,26 +15,46 @@
   font-weight: 500;
 }
 
-.pooja-list > turbo-frame + turbo-frame {
+.pooja-list > turbo-frame + turbo-frame,
+.pooja-list > .catalog-row + .catalog-row {
   border-top: 1px solid var(--border);
 }
 
-.pooja-row {
+.pooja-row,
+.catalog-row {
   padding: 1rem 1.25rem;
   background: var(--background);
 }
 
-.pooja-list > .pooja-row:hover {
+.catalog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: center;
+}
+
+.pooja-list > .pooja-row:hover,
+.pooja-list > .catalog-row:hover {
   background: hsl(240 4.8% 95.9% / 0.55);
 }
 
 .pooja-list > .pooja-row:has(.pooja-form) {
+  display: block;
   padding: 0;
   background: var(--muted);
 }
 
+.pooja-row > .pooja-editor,
+.pooja-row > .pooja-form {
+  grid-column: 1 / -1;
+}
+
 .pooja-list > .pooja-row:has(.pooja-form):hover {
   background: var(--muted);
+}
+
+.pooja-row.is-inactive {
+  background: hsl(240 4.8% 95.9% / 0.45);
 }
 
 turbo-frame.pooja-editor {
@@ -42,12 +62,19 @@ turbo-frame.pooja-editor {
   width: 100%;
 }
 
-.pooja-row > .pooja-form {
-  grid-column: 1 / -1;
+.pooja-form,
+.pooja-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .pooja-form {
   padding: 1rem 1.25rem;
+}
+
+.pooja-create-form {
+  padding: 1.25rem;
 }
 
 .pooja-name {
@@ -86,18 +113,39 @@ turbo-frame.pooja-editor {
   gap: 0.5rem;
 }
 
+.pooja-actions form {
+  display: contents;
+}
+
+.catalog-card {
+  margin-bottom: 1rem;
+}
+
+.create-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.create-price {
+  max-width: 8rem;
+}
+
 @media (max-width: 640px) {
   .pooja-head {
     display: none;
   }
 
   .pooja-row,
-  .pooja-form {
+  .pooja-form-main,
+  .catalog-row,
+  .create-names {
     grid-template-columns: 1fr;
     row-gap: 0.75rem;
   }
 
   .pooja-actions {
     justify-content: flex-start;
+    flex-wrap: wrap;
   }
 }

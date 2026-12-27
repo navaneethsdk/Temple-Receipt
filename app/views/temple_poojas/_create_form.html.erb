@@ -1,0 +1,56 @@
+<%= form_with model: temple_pooja, class: "pooja-create-form" do |form| %>
+  <% if pooja.errors.any? || temple_pooja.errors.any? %>
+    <p class="form-error" role="alert">Please fix the errors below.</p>
+  <% end %>
+
+  <div class="create-names">
+    <div class="field">
+      <%= label_tag "pooja_name_ml", "Malayalam name", class: "label" %>
+      <div class="input-group<%= " invalid" if pooja.errors[:name_ml].any? %>">
+        <%= text_field_tag "pooja[name_ml]", pooja.name_ml, id: "pooja_name_ml", required: true, autofocus: true, class: "input" %>
+      </div>
+      <% pooja.errors.full_messages_for(:name_ml).each do |message| %>
+        <p class="field-error"><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= label_tag "pooja_name_en", "English name", class: "label" %>
+      <div class="input-group<%= " invalid" if pooja.errors[:name_en].any? %>">
+        <%= text_field_tag "pooja[name_en]", pooja.name_en, id: "pooja_name_en", required: true, class: "input" %>
+      </div>
+      <% pooja.errors.full_messages_for(:name_en).each do |message| %>
+        <p class="field-error"><%= message %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field create-price">
+    <%= form.label :price, "Price", class: "label" %>
+    <div class="input-group<%= " invalid" if temple_pooja.errors[:price].any? %>">
+      <span class="input-prefix" aria-hidden="true">₹</span>
+      <%= form.number_field :price,
+            min: 1,
+            step: 1,
+            required: true,
+            class: "input",
+            aria: { invalid: temple_pooja.errors[:price].any? } %>
+    </div>
+    <% temple_pooja.errors.full_messages_for(:price).each do |message| %>
+      <p class="field-error"><%= message %></p>
+    <% end %>
+  </div>
+
+  <%= fields_for :pooja_setting, pooja.pooja_setting do |setting_form| %>
+    <%= render "settings_fields", form: setting_form %>
+  <% end %>
+
+  <% pooja.pooja_setting.errors.full_messages.each do |message| %>
+    <p class="field-error"><%= message %></p>
+  <% end %>
+
+  <div class="pooja-actions">
+    <%= form.submit "Add pooja", class: "btn btn-primary" %>
+    <%= link_to "Cancel", temple_poojas_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

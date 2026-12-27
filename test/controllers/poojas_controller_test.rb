@@ -23,4 +23,10 @@ class PoojasControllerTest < ActionDispatch::IntegrationTest
     patch temple_pooja_url(@temple_pooja), params: { temple_pooja: { price: 20 } }
     assert_redirected_to temple_poojas_url
   end
+
+  test "should get new" do
+    sign_in_as(@user)
+    get new_temple_pooja_url
+    assert_response :success
+  end
 end

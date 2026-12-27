@@ -4,6 +4,16 @@ class PoojaSetting < ApplicationRecord
     allow_quantity allow_future_booking active
   ].freeze
 
+  DEFAULTS = {
+    name_required: true,
+    nakshathra_required: true,
+    allow_multiple_names: true,
+    allow_quantity: true,
+    allow_future_booking: true,
+    active: true,
+    max_names: 10
+  }.freeze
+
   belongs_to :pooja
   belongs_to :temple_pooja, optional: true
 
